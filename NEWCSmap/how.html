@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The "How" - Software Engineering Map</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Ensures the images fit perfectly inside the boxes */
+        .content-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin: 1rem 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            display: block;
+        }
+    </style>
+</head>
+<body class="content-page">
+
+    <header class="page-header">
+        <a href="index.html#map-hub" class="back-link">&larr; Back to Main Map</a>
+        <h1>1. The "How" (Main Activities)</h1>
+        <p class="intro-text">This section explores the three fundamental paradigms of Computer Science applied to Software Engineering: Theory, Experimentation, and Design.</p>
+    </header>
+
+    <main class="three-column-layout">
+        
+        <article class="info-box">
+            <h2>Theory: The Mathematical Foundations</h2>
+            <p>In software engineering, mathematical theory is rarely about crunching numbers on a whiteboard; rather, it is the fundamental framework for computational problem solving. It provides the methodology to break massive, complex systems into logical, manageable, and highly optimized steps. The core theoretical pillars include:</p>
+
+            <h3>1. Discrete Mathematics, Formal Languages & Logic</h3>
+            <p>This is the absolute backbone of computer science and software architecture. It deals with distinct, countable objects and forms the basis for how computers evaluate commands.</p>
+            <ul>
+                <li><strong>Algorithmic & Logical Thinking:</strong> Logic dictates the structure of control flows, conditional statements (if/then loops), and decision-making trees. Boolean algebra is what allows developers to write robust conditionals that don't crash under edge cases.</li>
+                <li><strong>Formal Languages & Automata:</strong> Understanding precise syntax and set theory is critical when building parsers, compilers, or regular expressions. For instance, in formal language theory, recognizing that an expression like (ab + c^*) represents a union of sets (rather than a simple algebraic addition or repetition) is essential for designing systems that correctly interpret human code into machine instructions.</li>
+                <li><strong>Graph Theory:</strong> Used extensively to map relationships. Whether you are building social network connections, routing data packets through an internet protocol, or designing the dependency tree of a large software project, graph theory provides the mathematical model.</li>
+            </ul>
+
+            <h3>2. Algebra & Computational Complexity</h3>
+            <p>Algebra teaches the manipulation of variables, equations, and functions, which translates directly into writing reusable, modular code blocks.</p>
+            <ul>
+                <li><strong>Time and Space Complexity:</strong> Algebraic reasoning is required to evaluate the efficiency of code. When analyzing sorting algorithms, for example, a software engineer uses algebra to prove mathematically why one algorithm scales at O(n log n) while another degrades exponentially at O(n^2). This theoretical math is what prevents a multi-user streaming system from crashing when user load spikes.</li>
+                <li><strong>Resource Management:</strong> Using linear programming and optimization techniques to allocate memory and CPU cycles efficiently, ensuring software runs smoothly on limited hardware.</li>
+            </ul>
+
+            <h3>3. Statistics & Probability</h3>
+            <p>As software becomes increasingly data-driven, understanding how to model uncertainty is non-negotiable.</p>
+            <ul>
+                <li><strong>A/B Testing & UI/UX Analytics:</strong> Statistics provide the mathematical rigor needed to analyze user behavior. If a design team implements a new interface layout, they use hypothesis testing and statistical significance to mathematically prove whether the new design actually improves user retention or if the results were just random chance.</li>
+                <li><strong>Handling Uncertainty:</strong> Probability theory is the foundation for probabilistic algorithms and risk analysis systems, allowing software to make "educated guesses" when faced with incomplete data streams.</li>
+            </ul>
+
+            <h3>4. Linear Algebra & Calculus</h3>
+            <p>While not used in everyday web development, these advanced branches are the engine behind modern, high-performance computing sub-fields.</p>
+            <ul>
+                <li><strong>Vectors and Matrices (Linear Algebra):</strong> The absolute core of 3D computer graphics, hardware rendering, and physics simulations. Every time an object rotates in a 3D environment, the software is performing matrix transformations.</li>
+                <li><strong>Machine Learning (Calculus):</strong> Calculus, specifically derivatives and integrals, is used to train AI models. Techniques like gradient descent use partial derivatives to find the "local minima" of a function, which mathematically minimizes the error rate as an AI learns from new data.</li>
+            </ul>
+        </article>
+
+        <article class="info-box">
+            <h2>Experiment (Abstraction): Modeling and Testing</h2>
+            <p>In software engineering, experimentation is heavily reliant on the concept of abstraction—the purposeful suppression or hiding of specific details to bring out other structures more clearly. Abstraction involves three main properties: hiding useless information, generalizing a concept, and dealing with an idea that represents reality. Because "the map is not the territory," these models represent the system without being the literal code itself.</p>
+
+            <h3>1. Abstract Testing and Combinatorial Complexity</h3>
+            <p>When testing complex systems, relying solely on isolated unit tests often yields negligible practical benefits, while maintaining massive integration tests is highly time-consuming. To solve this, engineers experiment using Abstract Testing.</p>
+            <ul>
+                <li><strong>The Setup:</strong> Imagine testing a payment processing system that supports three methods (Credit Card, Google Pay, Apple Pay) and two processors (Immediate, Delayed).
+                    <img src="photo1.png" alt="Payment methods and processors Venn diagram" class="content-image">
+                </li>
+                <li><strong>The Cartesian Product:</strong> To test every possible scenario, the infrastructure generates test cases by taking the Cartesian product of all sets of components. For our example, this means multiplying the sets: |Methods| &times; |Processors|, resulting in 6 distinct test cases (e.g., Test Case #1: Credit Card + Immediate; Test Case #4: Google Pay + Delayed).
+                    <img src="photo2.png" alt="Cartesian product test cases" class="content-image">
+                </li>
+                <li><strong>Exponential Growth:</strong> As systems scale, testing complexity grows exponentially. If a new set is added (like Subscription Types), the mathematical formula applies. By automating this combinatorial generation, test infrastructures remain future-proof and adapt instantly without requiring engineers to rewrite core logic.
+                    <img src="photo3.png" alt="Exponential growth math formula" class="content-image">
+                </li>
+            </ul>
+
+            <h3>2. Modeling Software Architecture</h3>
+            <p>Before testing can occur, engineers use abstractions to model the "big picture" of a product to reduce the complexity of the details.</p>
+            <ul>
+                <li><strong>The Black Box to Interface Pipeline:</strong> When designing a new Online Survey Tool, engineers start by modeling it as a literal black box. They then divide it into high-level abstractions: "Interface A" (where users fill out surveys) and "Interface B" (where customers view results).</li>
+                <li><strong>Fleshing out the Details:</strong> These broad interfaces are then modeled into specific domains. Interface A becomes "Forms" (containing Questions, Question Types, and visual Themes), while Interface B becomes "Responses" (containing Summary views, Individual views, and CSV exports).</li>
+                <li><strong>The Value of Modeling:</strong> Creating these visual and conceptual models allows development teams to discuss concepts in generalities and align on assumptions before getting bogged down in specific code implementations.</li>
+            </ul>
+
+            <h3>3. The Danger of "Leaky Abstractions"</h3>
+            <p>A critical part of software experimentation is understanding failure states. It is a fundamental rule that abstractions only hide things; they never truly remove them.</p>
+            <ul>
+                <li><strong>When Models Break:</strong> If an external library, a low-level programming language feature, or even the physical hardware fails, the abstraction "leaks".</li>
+                <li><strong>The Repair:</strong> When this happens, the convenient interface fails, and the engineer must dive into the underlying complexity, the reality that the abstraction was trying to hide, in order to fix the bug. Therefore, understanding the layers *behind* the abstraction is critical for building robust software.</li>
+            </ul>
+        </article>
+
+        <article class="info-box">
+            <h2>Design: How do people actually build the systems?</h2>
+            <p>In the Software Development Life Cycle (SDLC), you cannot jump straight from requirements to coding. System design is the vital phase where user requirements are translated into a technical blueprint. It represents the business logic of the software and dictates how components interact to ensure scalability, reliability, and maintainability.</p>
+
+            <p>To prevent massive software projects from becoming an unmaintainable mess, engineers build systems using two core approaches: Subdivision and Abstraction.</p>
+
+            <h3>1. Subdivision (Modularity)</h3>
+            <p>Because modern software is incredibly complex, it is broken down into smaller, independent parts called modules. Different teams can develop these modules in parallel. For example, in a university cafeteria app, one team might build the database recording food prices, while another builds the mobile UI. These modules communicate with each other through strict, well-defined interfaces, meaning one developer doesn't need to know how the other developer's code works, they just send a request and trust the interface to return the right data.</p>
+
+            <h3>2. The Two Phases of System Design</h3>
+            <p>System design is divided into two complementary stages to manage complexity from the top down:</p>
+            <ul>
+                <li><strong>High-Level Design (HLD):</strong> Also known as macro-level design, this provides the "big picture." Created by solution architects, HLD defines the overall system architecture, the technology stack (e.g., React, Node.js, MongoDB), and how major services communicate via load balancers and message queues. Real-world example: Netflix transitioning their entire backend from a massive monolith to microservices to scale during holiday seasons.</li>
+                <li><strong>Low-Level Design (LLD):</strong> Also known as micro-level design, this is the blueprint for the developers. Based on the HLD, LLD zooms in on the internal logic of each specific module. It details the precise database schemas, precise API request/response formats, class diagrams, and error-handling logic.</li>
+            </ul>
+
+            <h3>3. Layered Architecture</h3>
+            <p>To further manage complexity, engineers design systems in layers. The fundamental rule of a layered system is that each layer can only communicate with the layer directly below it. This hides (abstracts) the complexity of the lower levels from the higher levels.</p>
+            
+            <img src="photo4.png" alt="Layered Architecture Diagram" class="content-image">
+
+            <ul>
+                <li><strong>Hardware to User Pipeline:</strong> As seen in the diagram, a user interacts with a Program (like Chrome), which communicates with the Operating System (like Windows), which translates commands via drivers to the Hardware (like the CPU). You can browse the web without needing to know how to send binary voltage to a silicon chip.</li>
+                <li><strong>The Three-Tier Web Architecture:</strong> This layered approach is exactly how modern web apps are built. They are typically divided into three tiers:
+                    <ul>
+                        <li><strong>Data Layer:</strong> The database (e.g., storing user profiles and friend lists).</li>
+                        <li><strong>Logic Layer:</strong> The backend processing (e.g., algorithms deciding which posts show up on your feed).</li>
+                        <li><strong>Presentation Layer:</strong> The frontend UI (e.g., the HTML/CSS that the user actually clicks on).</li>
+                    </ul>
+                </li>
+            </ul>
+        </article>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,357 @@
+/* Modern Reset & Typography */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    background-color: #ffffff;
+    color: #000000;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+/* --- STAGE 1: iOS STYLE WELCOME SCREEN (LIGHT) --- */
+#welcome-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), visibility 0.8s;
+}
+
+.hello-title {
+    font-size: 5.5rem;
+    font-weight: 700;
+    letter-spacing: -2px;
+    color: #1d1d1f;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: iOSFadeInUp 1.2s forwards 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.explore-action {
+    margin-top: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: iOSFadeInUp 1s forwards 1.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.explore-action p {
+    font-size: 1.25rem;
+    color: #86868b;
+    font-weight: 400;
+}
+
+.next-arrow-btn {
+    background: none;
+    border: none;
+    color: #1d1d1f;
+    font-size: 3rem;
+    cursor: pointer;
+    transition: transform 0.3s ease, color 0.3s ease;
+    padding: 10px;
+    line-height: 1;
+}
+
+.next-arrow-btn:hover {
+    transform: translateX(8px);
+    color: #000000;
+}
+
+/* --- STAGE 2: MAIN MAP HUB (LIGHT) --- */
+#map-hub {
+    width: 100%;
+    max-width: 1000px;
+    padding: 4rem 2rem;
+    opacity: 0;
+    transform: scale(0.97);
+    display: none;
+    transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.hub-header {
+    text-align: center;
+    margin-bottom: 4.5rem;
+}
+
+.hub-header h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    letter-spacing: -1px;
+    color: #1d1d1f;
+    margin-bottom: 0.75rem;
+    line-height: 1.15;
+}
+
+.hub-header p {
+    font-size: 1.4rem;
+    color: #86868b;
+    font-weight: 400;
+}
+
+/* 4 Boxes Grid Layout */
+.hub-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.5rem;
+}
+
+@media (max-width: 768px) {
+    .hub-grid {
+        grid-template-columns: 1fr;
+    }
+    .hub-header h1 {
+        font-size: 2.2rem;
+    }
+}
+
+/* Card and Summary Wrapper */
+.pillar-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.pillar-box {
+    background: #f5f5f7;
+    width: 100%;
+    padding: 2.5rem;
+    border-radius: 20px;
+    text-align: center;
+    text-decoration: none;
+    color: #1d1d1f;
+    border: 1px solid #e5e5ea;
+    transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.pillar-box:hover {
+    transform: translateY(-4px);
+    background-color: #e8e8ed;
+    border-color: #d1d1d6;
+}
+
+.pillar-box h2 {
+    font-size: 1.6rem;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+}
+
+/* Arrow Under the Box */
+.info-arrow-toggle {
+    background: none;
+    border: none;
+    color: #86868b;
+    font-size: 1.5rem;
+    cursor: pointer;
+    margin-top: 0.75rem;
+    padding: 5px 15px;
+    transition: color 0.2s ease, transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.info-arrow-toggle:hover {
+    color: #1d1d1f;
+}
+
+.info-arrow-toggle.expanded {
+    transform: rotate(180deg);
+    color: #000000;
+}
+
+/* Little Summary Box */
+.micro-summary {
+    max-height: 0;
+    overflow: hidden;
+    width: 90%;
+    background: #ffffff;
+    border-radius: 12px;
+    transition: max-height 0.4s cubic-bezier(0.25, 1, 0.5, 1), padding 0.4s ease, margin 0.4s ease;
+    border: 1px solid transparent;
+}
+
+.micro-summary.visible {
+    max-height: 300px;
+    margin-top: 0.5rem;
+    padding: 1.2rem;
+    border: 1px solid #e5e5ea;
+}
+
+.micro-summary p {
+    color: #515154;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    text-align: center;
+}
+
+/* Keyframe Animations */
+@keyframes iOSFadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+
+
+/* --- CONTENT PAGES: 3 COLUMN LAYOUT --- */
+.content-page {
+    display: block; /* Overrides the flex centering from index page */
+    background-color: #ffffff;
+    padding: 3rem 0;
+    overflow-x: hidden;
+    overflow-y: auto; /* Allows scrolling on content pages */
+}
+
+.page-header {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 3rem auto;
+    padding: 0 2rem;
+}
+
+/* The Black Box Back Button */
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    background-color: #000000; /* Solid black box */
+    color: #ffffff; /* Crisp white text */
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 12px 24px; /* Gives the text room to breathe inside the box */
+    border-radius: 12px; /* Smooth rounded corners */
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15); /* Soft drop shadow */
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.back-link:hover {
+    transform: translateY(-3px); /* Makes the button lift up slightly when hovered */
+    background-color: #2c2c2e; /* Fades to a dark grey on hover */
+    text-decoration: none; /* Prevents the old underline from coming back */
+}
+
+.page-header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #1d1d1f;
+    margin-bottom: 1rem;
+}
+
+.intro-text {
+    font-size: 1.2rem;
+    color: #515154;
+    line-height: 1.6;
+}
+
+/* The Horizontal Grid */
+.three-column-layout {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    width: 96vw; /* Fills almost the entire laptop screen */
+    max-width: 1600px; /* Prevents it from getting too wide on ultrawide monitors */
+    margin: 0 auto; /* Centers the grid */
+}
+
+/* Individual Content Boxes */
+.info-box {
+    background: #f5f5f7;
+    border: 1px solid #e5e5ea;
+    border-radius: 20px;
+    padding: 2.5rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.info-box:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.info-box h2 {
+    font-size: 1.75rem;
+    color: #1d1d1f;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid #e5e5ea;
+    padding-bottom: 0.5rem;
+}
+
+.info-box h3 {
+    font-size: 1.2rem;
+    color: #1d1d1f;
+    margin: 1.5rem 0 0.5rem 0;
+}
+
+.info-box p {
+    font-size: 1.15rem; /* Bumped up from 1rem for better readability */
+    color: #333336;
+    line-height: 1.65; /* Slightly increased line height to give larger text room to breathe */
+    margin-bottom: 1.2rem;
+}
+
+.info-box ul {
+    margin-left: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.info-box li {
+    font-size: 1.1rem; /* Bumped up from 0.95rem */
+    color: #333336;
+    line-height: 1.6;
+    margin-bottom: 0.75rem; /* Added a tiny bit more space between bullet points */
+}
+
+/* Responsive adjustment for smaller screens (tablets/phones) */
+@media (max-width: 1024px) {
+    .three-column-layout {
+        grid-template-columns: 1fr; /* Stacks the boxes vertically on small screens */
+        width: 90vw;
+    }
+}
+
+/* --- 2 COLUMN CENTERED LAYOUT --- */
+.two-column-centered-layout {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    width: 96vw;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+.two-column-centered-layout .info-box {
+    /* Calculates exactly 1/3 of the layout minus the gaps to match the 3-column size perfectly */
+    width: calc((100% - 4rem) / 3); 
+    flex-shrink: 0;
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 1024px) {
+    .two-column-centered-layout {
+        flex-direction: column;
+        align-items: center;
+        width: 90vw;
+    }
+    .two-column-centered-layout .info-box {
+        width: 100%;
+    }
+}
